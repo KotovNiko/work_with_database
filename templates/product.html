@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ phone.name }}{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="header">
+            <a href="{% url 'catalog' %}" style="text-decoration: none; color: #555; font-size: 0.9em;">← Назад в каталог</a>
+            <h1>{{ phone.name }}</h1>
+        </div>
+
+        <div class="content">
+            {% if phone.image %}
+                <!-- Картинка будет шириной 100% от блока, но не больше 400px -->
+                <img src="{{ phone.image }}" alt="{{ phone.name }}" style="max-width: 400px; height: auto;">
+            {% else %}
+                <p style="color: #999;">Фото пока не загружено</p>
+            {% endif %}
+
+            <div class="product-info" style="margin-top: 20px;">
+                <p><strong>Цена:</strong> {{ phone.price }} ₽</p>
+                <p><strong>Артикул:</strong> {{ phone.slug }}</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
